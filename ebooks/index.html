@@ -95,6 +95,11 @@ h2 { font-size:clamp(29px,5.2vw,44px); margin-bottom:22px; }
 .col ul { margin:0; padding-left:20px; } .col li { margin-bottom:9px; font-size:16.5px; line-height:1.5; }
 .yes { border-top:5px solid var(--go); } .no { border-top:5px solid #B9B2A2; }
 
+.me { display:grid; grid-template-columns:300px 1fr; gap:44px; align-items:start; }
+.pic img { border-radius:20px; box-shadow:9px 9px 0 var(--mark); border:2.5px solid var(--ink); }
+.creds { list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.creds li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:15px; font-weight:600; line-height:1.3; }
+.creds b { font-family:'Inter Tight',sans-serif; font-weight:900; font-size:26px; display:block; }
 .about { display:grid; grid-template-columns:1fr; gap:10px; }
 dl { margin:24px 0 0; }
 dl > div { border-top:1px solid var(--line); padding:20px 0; }
@@ -110,6 +115,7 @@ dd { margin:0; color:var(--soft); font-size:17px; }
   .item { grid-template-columns:1fr; gap:18px; } .item img { max-width:170px; }
   .roads { grid-template-columns:1fr 1fr; }
   .two { grid-template-columns:1fr; }
+  .me { grid-template-columns:1fr; gap:26px; } .pic img { max-width:230px; }
   .sticky.on { display:block; }
   .offer { padding:26px 20px 24px; box-shadow:6px 6px 0 var(--mark); }
   .rows li { font-size:16px; }
@@ -322,12 +328,24 @@ fbq('track','ViewContent',{content_name:'The $200/Day Ebook Kit',content_type:'p
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="k">Who wrote this</p>
-    <h2>Hi, I'm Natanael Oliveira.</h2>
-    <p>I've worked in digital marketing and direct-response copywriting for more than 15 years, and I've written more than 20 books, under my own name and as a ghostwriter for experts in fields I knew nothing about when I started. I'm Brazilian, I live in Florida, and I've worked between the two markets for over a decade.</p>
-    <p>For most of those years a book took me months. Today the first full draft of a short ebook takes me a weekend, because I learned to train Claude on what I know and then direct it the way an editor directs a writer. This kit is that process, written down.</p>
+<section id="about">
+  <div class="wide">
+    <div class="me">
+      <div class="pic"><img src="img/nate.jpg" width="600" height="600" alt="Nate Oliveira speaking on stage" loading="lazy"></div>
+      <div>
+        <p class="k">Who wrote this</p>
+        <h2>Hi, I'm Nate Oliveira.</h2>
+        <p>I've spent more than 15 years in digital marketing and direct-response copywriting, building sales funnels and writing the words that sell. I started in Brazil, where I built my career and my audience, and for more than a decade I've also worked in the US market. Today I live in Florida and run Make Sales Daily, working with clients and selling my own digital products in both countries, in Portuguese and in English.</p>
+        <p>Books are the center of that work. I've written more than 20 of them, some under my own name (Natanael Oliveira, the name you'll see on the covers) and many as a ghostwriter for experts in fields I knew nothing about when I started. That taught me how to pull a book out of someone's head, and how to make that book sell.</p>
+        <p>For most of those years a book took me months. Today the first full draft of a short ebook takes me a weekend, because I learned to train Claude on what I know and then direct it the way an editor directs a writer. This kit is that process, written down.</p>
+        <ul class="creds">
+          <li><b>15+</b> years in digital marketing</li>
+          <li><b>20+</b> books written</li>
+          <li><b>10+</b> years in the US market</li>
+          <li><b>2</b> markets: Brazil and the US</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
