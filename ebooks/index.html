@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $200/Day Ebook Kit | Turn What You Know Into Ebooks That Sell Every Day</title>
+<meta name="description" content="A 109-page book, 109 copy-and-paste Claude prompts and 4 companion playbooks that show you how to turn what you already know into ebooks that sell every day. $7, instant download.">
+<meta property="og:title" content="The $200/Day Ebook Kit">
+<meta property="og:description" content="Turn what you already know into ebooks that sell every day, written with Claude. 5 PDFs, 234 pages, $7.">
+<meta property="og:image" content="https://kit.makesalesdaily.com/ebooks/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#FAF7F0; --card:#FFFFFF; --ink:#141614; --soft:#4B524E; --line:#E4DFD3; --mark:#D9F45B; --go:#0B7A55; --go-dark:#075C40; --night:#0C1512; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; height:auto; display:block; }
+.wrap { max-width:760px; margin:0 auto; padding:0 22px; }
+.wide { max-width:1020px; margin:0 auto; padding:0 22px; }
+h1,h2,h3 { font-family:'Inter Tight','Inter',sans-serif; font-weight:800; letter-spacing:-.02em; line-height:1.08; margin:0; }
+mark { background:linear-gradient(180deg, transparent 8%, var(--mark) 8%, var(--mark) 92%, transparent 92%); color:inherit; padding:0 .12em; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+p { margin:0 0 18px; }
+.bar { background:var(--night); color:#fff; text-align:center; font-size:13.5px; font-weight:600; letter-spacing:.04em; padding:10px 16px; }
+.bar b { color:var(--mark); }
+
+/* hero */
+.hero { padding:44px 0 18px; text-align:center; }
+.eyebrow { display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; border:1.5px solid var(--ink); border-radius:40px; padding:7px 16px; margin-bottom:24px; }
+h1 { font-size:clamp(35px,7.4vw,66px); font-weight:900; }
+.sub { font-size:clamp(18px,2.6vw,22px); color:var(--soft); max-width:660px; margin:22px auto 0; line-height:1.5; }
+.sub b { color:var(--ink); }
+.kit { margin:30px auto 6px; width:100%; max-width:860px; }
+.buy { text-align:center; padding:6px 0 0; }
+.price { font-family:'Inter Tight',sans-serif; font-weight:900; font-size:66px; line-height:1; letter-spacing:-.03em; }
+.price small { font-size:17px; font-weight:700; letter-spacing:0; color:var(--soft); display:block; margin-top:8px; }
+.cta { display:inline-block; background:var(--go); color:#fff; font-family:'Inter Tight',sans-serif; font-weight:800; font-size:clamp(20px,3.4vw,25px); text-decoration:none; padding:21px 38px; border-radius:14px; margin:20px 0 12px; box-shadow:0 5px 0 var(--go-dark), 0 16px 30px rgba(11,122,85,.24); transition:transform .12s, box-shadow .12s; width:100%; max-width:520px; }
+.cta:hover { transform:translateY(2px); box-shadow:0 3px 0 var(--go-dark), 0 10px 22px rgba(11,122,85,.24); }
+.cta:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+.fine { font-size:14px; color:var(--soft); margin:0; }
+.facts { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px 0 0; padding:0; list-style:none; }
+.facts li { background:var(--card); border:1px solid var(--line); border-radius:40px; padding:8px 16px; font-size:14.5px; font-weight:600; }
+.facts b { font-family:'Inter Tight',sans-serif; font-weight:900; }
+
+section { padding:62px 0; }
+.alt { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.dark { background:var(--night); color:#F3F6F4; }
+.dark p { color:#C3CEC9; } .dark h2 { color:#fff; }
+.k { font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--go); margin:0 0 14px; }
+.dark .k { color:var(--mark); }
+h2 { font-size:clamp(29px,5.2vw,44px); margin-bottom:22px; }
+.lead { font-size:20px; }
+
+/* promise list */
+.promises { list-style:none; margin:26px 0 0; padding:0; display:grid; gap:14px; }
+.promises li { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px 20px 64px; position:relative; font-size:18.5px; line-height:1.45; }
+.promises li::before { content:'\2713'; position:absolute; left:20px; top:19px; width:30px; height:30px; border-radius:50%; background:var(--mark); color:var(--ink); font-weight:800; display:grid; place-items:center; font-size:16px; }
+.promises b { font-weight:700; }
+.promises i { font-style:normal; color:var(--soft); font-size:16.5px; display:block; margin-top:4px; }
+
+/* stack */
+.item { display:grid; grid-template-columns:190px 1fr; gap:30px; align-items:start; padding:34px 0; border-top:1px solid var(--line); }
+.item:first-of-type { border-top:0; padding-top:10px; }
+.item img { border-radius:8px; box-shadow:0 14px 34px rgba(20,22,20,.22); }
+.tag { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; background:var(--ink); color:#fff; padding:5px 11px; border-radius:5px; margin-bottom:12px; }
+.item h3 { font-size:clamp(25px,4vw,32px); margin-bottom:6px; }
+.meta { font-size:14.5px; font-weight:700; color:var(--go); margin:0 0 12px; letter-spacing:.02em; }
+.item ul { margin:14px 0 0; padding:0; list-style:none; }
+.item li { padding-left:26px; position:relative; margin-bottom:10px; font-size:17px; line-height:1.5; }
+.item li::before { content:''; position:absolute; left:2px; top:.58em; width:10px; height:10px; border-radius:2px; background:var(--go); transform:rotate(45deg); }
+.item li em { font-style:normal; color:var(--soft); }
+
+/* math */
+.roads { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:28px 0 22px; }
+.road { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:18px 14px; text-align:center; }
+.road .n { font-family:'Inter Tight',sans-serif; font-weight:900; font-size:44px; line-height:1; color:var(--mark); }
+.road .l { font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; margin:6px 0 8px; color:#fff; }
+.road .d { font-size:14px; color:#B6C3BD; line-height:1.4; }
+.note { font-size:14.5px; color:#9FB0A9 !important; }
+
+/* offer box */
+.offer { background:var(--card); border:2.5px solid var(--ink); border-radius:22px; padding:34px 30px 30px; box-shadow:9px 9px 0 var(--mark); }
+.offer h2 { text-align:center; }
+.rows { margin:22px 0 8px; padding:0; list-style:none; }
+.rows li { display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px dashed #CFC9BB; font-size:17px; }
+.rows li b { font-weight:700; } .rows li span:last-child { color:var(--soft); white-space:nowrap; font-size:15px; font-weight:600; }
+.total { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:18px 0 0; font-family:'Inter Tight',sans-serif; font-weight:900; font-size:24px; }
+.total span:last-child { font-size:50px; letter-spacing:-.03em; }
+
+.two { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px; }
+.col { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+.col h3 { font-size:21px; margin-bottom:14px; }
+.col ul { margin:0; padding-left:20px; } .col li { margin-bottom:9px; font-size:16.5px; line-height:1.5; }
+.yes { border-top:5px solid var(--go); } .no { border-top:5px solid #B9B2A2; }
+
+.about { display:grid; grid-template-columns:1fr; gap:10px; }
+dl { margin:24px 0 0; }
+dl > div { border-top:1px solid var(--line); padding:20px 0; }
+dt { font-family:'Inter Tight',sans-serif; font-weight:800; font-size:20px; margin-bottom:8px; }
+dd { margin:0; color:var(--soft); font-size:17px; }
+.final { text-align:center; }
+.legal { font-size:13px; color:#6F766F; line-height:1.6; max-width:760px; margin:0 auto; padding:34px 22px 110px; }
+.sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(250,247,240,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:10px 14px; display:none; z-index:20; }
+.sticky a { display:block; text-align:center; background:var(--go); color:#fff; font-family:'Inter Tight',sans-serif; font-weight:800; font-size:18px; text-decoration:none; padding:15px; border-radius:12px; }
+@media (max-width:720px) {
+  body { font-size:17px; }
+  section { padding:46px 0; }
+  .item { grid-template-columns:1fr; gap:18px; } .item img { max-width:170px; }
+  .roads { grid-template-columns:1fr 1fr; }
+  .two { grid-template-columns:1fr; }
+  .sticky.on { display:block; }
+  .offer { padding:26px 20px 24px; box-shadow:6px 6px 0 var(--mark); }
+  .rows li { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .cta { transition:none; } }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','512551722200414');
+fbq('init','9363144540449624');
+fbq('init','1517238420158582');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'The $200/Day Ebook Kit',content_type:'product',value:7.00,currency:'USD'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=512551722200414&ev=PageView&noscript=1" alt=""></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=9363144540449624&ev=PageView&noscript=1" alt=""></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1517238420158582&ev=PageView&noscript=1" alt=""></noscript>
+</head>
+<body>
+
+<div class="bar">INSTANT DOWNLOAD &nbsp;·&nbsp; <b>5 PDFs</b> &nbsp;·&nbsp; <b>234 pages</b> &nbsp;·&nbsp; <b>109 Claude prompts</b></div>
+
+<header class="hero">
+  <div class="wide">
+    <div class="eyebrow">For coaches, experts and anyone who knows something useful</div>
+    <h1>Turn what you already know into <mark>ebooks that sell every day</mark>. Written with Claude, in one weekend.</h1>
+    <p class="sub">The exact prompts, the training setup and the $7 offer structure I use to take a book from <b>"it's all in my head"</b> to <b>live and taking payments</b>, laid out step by step in The $200/Day Ebook Kit.</p>
+    <img class="kit" src="img/kit.jpg" width="1489" height="928" alt="The $200/Day Ebook Kit: the book The $200 a Day Ebook Machine with four companion volumes">
+    <div class="buy">
+      <div class="price">$7 <small>The book + 4 companion volumes. One payment.</small></div>
+      <a class="cta" href="#checkout" data-checkout>Get Instant Access for $7</a>
+      <p class="fine">Secure checkout by Stripe. Card, Apple Pay and Google Pay. Download right after payment.</p>
+    </div>
+    <ul class="facts">
+      <li><b>109</b>-page book</li>
+      <li><b>109</b> copy-and-paste prompts</li>
+      <li><b>120</b> ebook ideas</li>
+      <li><b>30</b> video scripts</li>
+      <li><b>14</b>-day launch plan</li>
+    </ul>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="k">What this kit helps you do</p>
+    <h2>You have the knowledge. You don't have six free months.</h2>
+    <p class="lead">That's the real reason your book isn't written. This kit replaces the six months with a system you run with Claude, prompt by prompt.</p>
+    <ul class="promises">
+      <li><b>Get your expertise out of your head in 90 minutes.</b><i>(Claude interviews you. You talk. It becomes the "Book Brain" that makes every page sound like you and not like a robot.)</i></li>
+      <li><b>Pick the one idea people are already trying to buy.</b><i>(The 4-question PAID test. It saves you from writing a book nobody asked for.)</i></li>
+      <li><b>Write a 40 to 70 page ebook with the Four-Pass Loop.</b><i>(Brief, draft, push, polish. About 40 minutes a chapter. Pass 3 is the one that separates your book from the generic AI pile.)</i></li>
+      <li><b>Package it as a bundle that feels silly to say no to.</b><i>(The same structure as the kit you're looking at right now: one core book, four pieces around it, one small price.)</i></li>
+      <li><b>Make each $7 buyer worth more than $7.</b><i>(The order bump and upsell math that turns "I need 29 sales a day" into "I need 13." It's in Chapter 1.)</i></li>
+      <li><b>Bring buyers in daily with 30 minutes of work.</b><i>(One short video, one keyword, five emails. The scripts are written. You fill in the blanks.)</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="inside">
+  <div class="wrap">
+    <p class="k">What's included?</p>
+    <h2>One book. Four companion volumes. Everything in the order you'll use it.</h2>
+
+    <div class="item">
+      <img src="img/book.jpg" width="480" height="720" alt="Cover of The $200 a Day Ebook Machine" loading="lazy">
+      <div>
+        <span class="tag">The Book</span>
+        <h3>The $200 a Day Ebook Machine</h3>
+        <p class="meta">109 pages · 20 chapters · 37 prompts</p>
+        <p>The complete method, from the first idea to daily sales. Read Part 1 in one sitting, then keep Claude open and build as you go.</p>
+        <ul>
+          <li>The four roads to $200 a day <em>(and why the one most beginners picture, selling a $7 ebook all by itself, is the hardest of the four)</em>. Chapter 1.</li>
+          <li>How to build your "Book Brain" in Claude: the Project, the instructions to paste and the three training documents <em>(skip this and you get the same book as everyone who typed "write me an ebook")</em>. Chapters 4 and 5.</li>
+          <li>The line you add to your Voice Guide that blocks the phrases that give away AI writing. Chapter 5.</li>
+          <li>The title patterns that sell a short ebook, and the "50 titles, keep one" prompt. Chapter 7.</li>
+          <li>The Truth Check: the editing pass that catches invented statistics before a reader does <em>(the pass that protects the name on the cover)</em>. Chapter 10.</li>
+          <li>The exact sales page prompt, with the rules I put in every sales prompt I write. Chapter 15.</li>
+          <li>The "funnel book" move for Amazon: how an Amazon reader becomes an email subscriber on your own list. Chapter 19.</li>
+          <li>The 14-day plan for people with a job and a family, and the weekend sprint for people who want it live by Monday. Chapter 20.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="img/v1.jpg" width="480" height="720" alt="Cover of The Claude Prompt Vault" loading="lazy">
+      <div>
+        <span class="tag">Volume 01</span>
+        <h3>The Claude Prompt Vault</h3>
+        <p class="meta">36 pages · 65 more prompts · 5 workflow chains</p>
+        <p>A prompt for every moment where you'd otherwise stare at the screen. Copy, fill in the brackets, paste.</p>
+        <ul>
+          <li>Review Mining: paste competitor reviews and get the three angles their readers are still waiting for.</li>
+          <li>The Machine-Sound Detector <em>(it quotes every sentence that sounds generated and rewrites it the way a person would say it)</em>.</li>
+          <li>Five complete chains, including "one finished chapter in 40 minutes" and "the full offer in 90."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="img/v2.jpg" width="480" height="720" alt="Cover of The Profitable Ebook Idea Finder" loading="lazy">
+      <div>
+        <span class="tag">Volume 02</span>
+        <h3>The Profitable Ebook Idea Finder</h3>
+        <p class="meta">32 pages · 120 ideas · 12 buyer markets</p>
+        <p>For the moment you think "but what would I even write about?"</p>
+        <ul>
+          <li>120 ebook ideas written as finished titles, across health, money, careers, parenting, pets, home, food, faith, hobbies, local business, creators and relationships.</li>
+          <li>The PAID Scorecard and the 30-minute validation routine <em>(do this before you write a word)</em>.</li>
+          <li>A worked example: how one "boring" idea went from a score of 10 to a score of 20 by narrowing it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="img/v3.jpg" width="480" height="720" alt="Cover of The $7 Offer Stack Playbook" loading="lazy">
+      <div>
+        <span class="tag">Volume 03</span>
+        <h3>The $7 Offer Stack Playbook</h3>
+        <p class="meta">28 pages · worksheets · fill-in-the-blank sales page</p>
+        <p>How to turn "an ebook" into an offer. This is the volume that decides how much each buyer is worth.</p>
+        <ul>
+          <li>One ebook packaged three ways, side by side, so you see exactly what changes the result <em>(same book, same price, very different page)</em>.</li>
+          <li>The complete low-ticket sales page in ten blocks. You fill in the blanks and Claude assembles it.</li>
+          <li>The order bump box and the five-element upsell page, ready to copy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="img/v4.jpg" width="480" height="720" alt="Cover of The Daily Sales Engine" loading="lazy">
+      <div>
+        <span class="tag">Volume 04</span>
+        <h3>The Daily Sales Engine</h3>
+        <p class="meta">29 pages · 30 scripts · 10 email templates</p>
+        <p>The traffic plan for people with no audience and no ad budget. Thirty minutes a day.</p>
+        <ul>
+          <li>30 short-video scripts and a 30-day calendar that tells you which one to post each day.</li>
+          <li>The comment-keyword system, with the exact message and the reply scripts <em>(including what to say to "I'll think about it")</em>.</li>
+          <li>The $5 a day ad test and the decision sheet that tells you when to scale an ad and when to turn it off.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="k">About the number</p>
+    <h2>Why "$200 a day" is a smaller target than it sounds.</h2>
+    <p>You don't need a bestseller. The book opens with four different ways the math can add up, and none of them needs a big audience.</p>
+    <div class="roads">
+      <div class="road"><div class="n">29</div><div class="l">buyers a day</div><div class="d">A $7 kit sold all by itself. The hard road.</div></div>
+      <div class="road"><div class="n">13</div><div class="l">buyers a day</div><div class="d">The same $7 kit with an order bump and an upsell.</div></div>
+      <div class="road"><div class="n">8</div><div class="l">buyers a day</div><div class="d">One deeper ebook at $27.</div></div>
+      <div class="road"><div class="n">4</div><div class="l">products</div><div class="d">A small catalog earning $50 a day each.</div></div>
+    </div>
+    <p class="note">These are worked examples from Chapter 1, using example take rates, shown as revenue before fees and ad costs. They explain how the model works. They are not a promise of what you will earn. Your results depend on your topic, your offer and your consistency.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="offer">
+      <p class="k" style="text-align:center">Everything you get today</p>
+      <h2>The $200/Day Ebook Kit</h2>
+      <ul class="rows">
+        <li><span><b>The $200 a Day Ebook Machine</b> (the book)</span><span>109 pages</span></li>
+        <li><span><b>Vol. 01:</b> The Claude Prompt Vault</span><span>36 pages</span></li>
+        <li><span><b>Vol. 02:</b> The Profitable Ebook Idea Finder</span><span>32 pages</span></li>
+        <li><span><b>Vol. 03:</b> The $7 Offer Stack Playbook</span><span>28 pages</span></li>
+        <li><span><b>Vol. 04:</b> The Daily Sales Engine</span><span>29 pages</span></li>
+      </ul>
+      <div class="total"><span>All 5 PDFs, 234 pages</span><span>$7</span></div>
+      <div class="buy">
+        <a class="cta" href="#checkout" data-checkout>Yes, Send Me the Kit for $7</a>
+        <p class="fine">One payment. No subscription. Instant download.</p>
+      </div>
+    </div>
+    <p style="margin-top:34px"><b>Why only $7?</b> Because this is the first time most of you are meeting me, and I'd rather have you as a customer than as a visitor. If the kit helps, you may look at my other work later. If it doesn't, you've spent less than lunch. It's also the exact model the kit teaches, so you get to see it from the buyer's side.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="k">Is this for you?</p>
+    <h2>Read both columns before you buy.</h2>
+    <div class="two">
+      <div class="col yes">
+        <h3>It's for you if</h3>
+        <ul>
+          <li>You know something other people struggle with: a skill, a method, a result you got.</li>
+          <li>You've wanted to write a book or an ebook and never got past the first chapters.</li>
+          <li>You're a coach, consultant, freelancer or service provider and want a product that sells without your hours.</li>
+          <li>You're willing to give it about ten focused hours.</li>
+          <li>You've tried AI for writing and got flat, generic text.</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>It's not for you if</h3>
+        <ul>
+          <li>You want a button that writes and sells a book while you do nothing.</li>
+          <li>You plan to publish on a topic you have no experience in.</li>
+          <li>You're looking for guaranteed income. Nobody can honestly offer that.</li>
+          <li>You won't use Claude or a similar AI model.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="k">Who wrote this</p>
+    <h2>Hi, I'm Natanael Oliveira.</h2>
+    <p>I've worked in digital marketing and direct-response copywriting for more than 15 years, and I've written more than 20 books, under my own name and as a ghostwriter for experts in fields I knew nothing about when I started. I'm Brazilian, I live in Florida, and I've worked between the two markets for over a decade.</p>
+    <p>For most of those years a book took me months. Today the first full draft of a short ebook takes me a weekend, because I learned to train Claude on what I know and then direct it the way an editor directs a writer. This kit is that process, written down.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="k">Questions</p>
+    <h2>Before you buy</h2>
+    <dl>
+      <div><dt>What exactly do I get, and how?</dt><dd>Five PDF files: the 109-page book and four companion volumes, 234 pages in total. Right after payment you land on a download page with all five. Save them to your phone or computer.</dd></div>
+      <div><dt>Do I need a paid Claude plan?</dt><dd>No. You can start on the free plan. A paid plan gives you more usage, which helps on the weekend you write the book. The kit also explains what to do if your account doesn't show the Projects feature.</dd></div>
+      <div><dt>I'm not a writer and I'm not technical. Can I do this?</dt><dd>Yes. If you can explain your subject out loud, you can do this. The method has Claude interview you, and you answer by voice. Every prompt is written out for you to copy.</dd></div>
+      <div><dt>Will my book sound like AI wrote it?</dt><dd>Not if you follow Part 2. That part exists for this reason: you train Claude on your own knowledge, your stories and your voice before it writes anything, and the kit includes a specific list of habits to block.</dd></div>
+      <div><dt>Will I make $200 a day?</dt><dd>I can't promise that, and you should be careful with anyone who does. $200 a day is the target the system is designed around, and the book shows the math behind it. What you earn depends on your topic, your offer and how consistently you show up. Some people who buy products like this never publish anything.</dd></div>
+      <div><dt>Does this work for my niche?</dt><dd>The method works for any topic where a specific person has a specific problem you know how to solve. Volume 02 has 120 examples across 12 markets so you can see what it looks like in yours.</dd></div>
+      <div><dt>Is this a course or a subscription?</dt><dd>Neither. It's a one-time $7 payment for five PDFs. There's nothing to cancel.</dd></div>
+      <div><dt>Was this kit written with AI?</dt><dd>Yes, with the same process it teaches. The method, the experience and the opinions are mine, built over 15 years and more than 20 books. Claude helped me structure and draft, and I edited and checked every page.</dd></div>
+      <div><dt>What if I have a problem with my order?</dt><dd>Email suporte@marketingcomdigital.com.br and a real person will sort it out.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Your book is already in your head. <mark>This is how you get it out and on sale.</mark></h2>
+    <p class="lead">A 109-page book, 109 prompts, 120 ideas, 30 scripts, the sales page template and the 14-day plan. Five PDFs for $7.</p>
+    <img class="kit" src="img/kit.jpg" width="1489" height="928" alt="The five PDFs in The $200/Day Ebook Kit" loading="lazy" style="max-width:560px">
+    <a class="cta" href="#checkout" data-checkout>Get Instant Access for $7</a>
+    <p class="fine">Secure checkout by Stripe. Card, Apple Pay and Google Pay.</p>
+    <p style="margin-top:30px;text-align:left"><b>P.S.</b> If you only do one thing from this kit, do the expert interview on page 24 of the book. In about an hour you'll have everything you know about your subject organized on a page, in your own words. I think that hour alone is worth more than $7.</p>
+  </div>
+</section>
+
+<p class="legal">This is an educational product. The $200 a day figure is a target and the numbers on this page are worked examples, not typical results and not a promise of earnings. Results depend on your topic, your offer, your effort and many factors outside anyone's control, and some buyers of educational products earn nothing. Nothing here is legal, tax or financial advice. Claude is a product of Anthropic; this kit is independent and is not affiliated with or endorsed by Anthropic, Amazon, Stripe or Meta. This site is not a part of the Facebook website or Facebook Inc. and is not endorsed by Facebook in any way. Copyright 2026 Natanael Oliveira, Make Sales Daily.</p>
+
+<div class="sticky" id="sticky"><a class="cta-s" href="#checkout" data-checkout>Get the Kit for $7</a></div>
+
+<script>
+document.querySelectorAll('a.cta, a.cta-s').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','InitiateCheckout',{content_name:'The $200/Day Ebook Kit',value:7.00,currency:'USD'});}});});
+(function(){var s=document.getElementById('sticky'),h=document.querySelector('.hero .cta');if(!s||!h||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){s.classList.toggle('on',!e[0].isIntersecting);}).observe(h);})();
+</script>
+</body>
+</html>

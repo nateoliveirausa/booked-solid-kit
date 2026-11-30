@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your $200/Day Ebook Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#FAF7F0; --card:#fff; --ink:#141614; --soft:#4B524E; --line:#E4DFD3; --mark:#D9F45B; --go:#0B7A55; --go-dark:#075C40; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:17.5px; line-height:1.6; }
+.wrap { max-width:720px; margin:0 auto; padding:46px 22px 70px; }
+.k { font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--go); margin:0 0 14px; }
+h1 { font-family:'Inter Tight',sans-serif; font-weight:900; letter-spacing:-.02em; font-size:clamp(38px,8vw,60px); line-height:1.04; margin:0 0 18px; }
+h1 span { background:var(--mark); padding:0 .12em; border-radius:4px; }
+p { margin:0 0 16px; }
+.cta { display:inline-block; background:var(--go); color:#fff; font-family:'Inter Tight',sans-serif; font-weight:800; font-size:20px; text-decoration:none; padding:18px 30px; border-radius:13px; margin:8px 0 30px; box-shadow:0 5px 0 var(--go-dark); }
+.list { border:1px solid var(--line); border-radius:16px; overflow:hidden; margin:0 0 30px; background:var(--card); }
+.row { display:grid; grid-template-columns:54px 1fr auto; gap:16px; align-items:center; padding:14px 18px; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.row:first-child { border-top:0; }
+.row:hover { background:#F6F3EA; }
+.row img { width:54px; height:81px; border-radius:4px; display:block; box-shadow:0 4px 10px rgba(0,0,0,.18); }
+.v { display:block; font-size:11.5px; letter-spacing:.14em; font-weight:800; color:var(--go); text-transform:uppercase; }
+.t { display:block; font-weight:700; line-height:1.3; }
+.p { display:block; color:var(--soft); font-size:14px; }
+.go { font-size:14.5px; font-weight:800; color:var(--go); white-space:nowrap; }
+a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+h2 { font-family:'Inter Tight',sans-serif; font-weight:800; font-size:24px; margin:0 0 12px; }
+ol { padding-left:22px; margin:0 0 26px; } li { margin-bottom:9px; }
+.next { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:0 0 26px; }
+.next a { color:var(--go); font-weight:700; }
+.small { font-size:13.5px; color:var(--soft); border-top:1px solid var(--line); padding-top:20px; }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','512551722200414');
+fbq('init','9363144540449624');
+fbq('init','1517238420158582');
+fbq('track','PageView');
+// Purchase only when Stripe sends the buyer here with a real checkout session id.
+// Opening this page directly (no session_id) never counts as a sale.
+(function(){
+  var sid=new URLSearchParams(location.search).get('session_id');
+  if(!sid||sid.indexOf('cs_live_')!==0) return;
+  var key='ebk_purchase_'+sid, done=false;
+  try{done=localStorage.getItem(key)==='1';}catch(e){}
+  if(done) return;
+  fbq('track','Purchase',{content_name:'The $200/Day Ebook Kit',content_type:'product',value:7.00,currency:'USD'},{eventID:sid});
+  try{localStorage.setItem(key,'1');}catch(e){}
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=512551722200414&ev=PageView&noscript=1" alt=""></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=9363144540449624&ev=PageView&noscript=1" alt=""></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1517238420158582&ev=PageView&noscript=1" alt=""></noscript>
+</head>
+<body>
+<div class="wrap">
+  <p class="k">Payment received. Thank you.</p>
+  <h1>Your kit is <span>ready</span>.</h1>
+  <p>Welcome to The $200/Day Ebook Kit. Your book and all four volumes are below. Open each one and save it to your phone or computer.</p>
+  <a class="cta" href="https://drive.google.com/drive/folders/10wMhMF-Dnu-Y1A04NwrC-TmExZNncg5h" target="_blank" rel="noopener">Open your download folder</a>
+  <div class="list">
+    <a class="row" href="https://drive.google.com/file/d/1KxNn5IWEpS8vzhF4wmzwi8f5IBhohc7O/view" target="_blank" rel="noopener"><img src="../img/book.jpg" alt=""><span><span class="v">The Book</span><span class="t">The $200 a Day Ebook Machine</span><span class="p">109 pages</span></span><span class="go">Open</span></a>
+    <a class="row" href="https://drive.google.com/file/d/15agRmcr6k-hgbYFHK_GOoJEtpazZBuCs/view" target="_blank" rel="noopener"><img src="../img/v1.jpg" alt=""><span><span class="v">Volume 01</span><span class="t">The Claude Prompt Vault</span><span class="p">36 pages</span></span><span class="go">Open</span></a>
+    <a class="row" href="https://drive.google.com/file/d/1ej4EDxka8Wgjw11Jj4D21Ggz1rQb4MY_/view" target="_blank" rel="noopener"><img src="../img/v2.jpg" alt=""><span><span class="v">Volume 02</span><span class="t">The Profitable Ebook Idea Finder</span><span class="p">32 pages</span></span><span class="go">Open</span></a>
+    <a class="row" href="https://drive.google.com/file/d/1Pk4aRFrLBGV2kqvhStdUtGn0vbmTFsyC/view" target="_blank" rel="noopener"><img src="../img/v3.jpg" alt=""><span><span class="v">Volume 03</span><span class="t">The $7 Offer Stack Playbook</span><span class="p">28 pages</span></span><span class="go">Open</span></a>
+    <a class="row" href="https://drive.google.com/file/d/13vWJzFGmxOYI5-8_hSN51fRv0qUPHT1V/view" target="_blank" rel="noopener"><img src="../img/v4.jpg" alt=""><span><span class="v">Volume 04</span><span class="t">The Daily Sales Engine</span><span class="p">29 pages</span></span><span class="go">Open</span></a>
+  </div>
+  <h2>Where to start</h2>
+  <ol>
+    <li>Read "Read This First" and Part 1 of the book in one sitting. It takes about twenty minutes.</li>
+    <li>Open Claude and do Chapters 4 and 5: create your Project and run the expert interview by voice.</li>
+    <li>Not sure what to write about? Open <b>Volume 02</b> and score your ideas before you go further.</li>
+    <li>Follow the 14-day plan in Chapter 20, or the weekend sprint if you want it live by Monday.</li>
+  </ol>
+  <div class="next">
+    <p style="margin:0"><b>Want to go faster later?</b> MoneyBook AI is my set of AI agents trained to take a book from idea to sale. It's optional, and everything in the kit works without it. <a href="https://kit.makesalesdaily.com/moneybook/">See MoneyBook AI</a></p>
+  </div>
+  <p style="color:var(--soft)">Bookmark this page so you can come back to your files. Your receipt from Stripe is in your email.</p>
+  <p class="small">Need help? Email suporte@marketingcomdigital.com.br. This kit is for the personal use of the purchaser. This is an educational product and no income or results are guaranteed. Copyright 2026 Natanael Oliveira.</p>
+</div>
+</body>
+</html>
