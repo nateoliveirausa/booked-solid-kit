@@ -84,6 +84,15 @@ h2 { font-size:clamp(29px,5.2vw,44px); margin-bottom:22px; }
 .sticky a { background:var(--hot); color:#14161A; font-weight:800; text-decoration:none; padding:12px 20px; border-radius:10px; font-size:16px; }
 @media (max-width:760px) { .stack { grid-template-columns:repeat(2,1fr); } .steps, .two { grid-template-columns:1fr; } .me { grid-template-columns:1fr; text-align:left; } .me img { width:140px; height:140px; } .price { font-size:60px; } .sticky span { display:none; } }
 </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/pt_BR/fbevents.js');
+fbq('init','512551722200414');
+fbq('init','9363144540449624');
+fbq('init','1517238420158582');
+fbq('init','832288800201317');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Claude Skills 10K',content_type:'product',value:19.90,currency:'BRL'});
+</script>
 </head>
 <body>
 <div class="bar">DOWNLOAD IMEDIATO · 10 SKILLS + WORKSHOP CLAUDE OS + DESAFIO 7 DIAS + 50 COMANDOS · R$19,90</div>
@@ -267,5 +276,9 @@ h2 { font-size:clamp(29px,5.2vw,44px); margin-bottom:22px; }
 <p class="legal">Este é um produto educacional. R$10 mil por mês é uma meta, e os números desta página são exemplos calculados, não resultados típicos nem promessa de ganhos. Os resultados dependem do seu tema, da sua oferta, do seu esforço e de muitos fatores que ninguém controla, e alguns compradores de produtos educacionais não ganham nada. Nada aqui é aconselhamento jurídico, tributário ou financeiro. Claude é um produto da Anthropic; este pacote é independente e não tem vínculo nem endosso da Anthropic, da Eduzz ou da Meta. Este site não faz parte do site do Facebook nem da Facebook Inc. e não é endossado pelo Facebook de nenhuma forma. Copyright 2026 Natanael Oliveira, Marketing Com Digital.</p>
 
 <div class="sticky"><span>Claude Skills 10K · 10 skills + 3 bônus por R$19,90</span><a href="https://chk.eduzz.com/60E26Z6DW3">Quero as skills</a></div>
+<script>
+// repassa UTMs e demais parâmetros da página para o checkout
+(function(){var q=location.search.replace(/^\?/,'');var links=document.querySelectorAll('a[href*="chk.eduzz.com"]');links.forEach(function(a){if(q){try{var u=new URL(a.href);q.split('&').forEach(function(kv){var p=kv.split('=');if(p[0]&&!u.searchParams.has(decodeURIComponent(p[0])))u.searchParams.set(decodeURIComponent(p[0]),decodeURIComponent(p[1]||''));});a.href=u.toString();}catch(e){}}a.addEventListener('click',function(){if(window.fbq){fbq('track','InitiateCheckout',{content_name:'Claude Skills 10K',value:19.90,currency:'BRL'});}});});})();
+</script>
 </body>
 </html>
