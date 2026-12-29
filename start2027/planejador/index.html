@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Planejador 2027 | Kit Planejamento + Start 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0E3B2E;--g2:#14523F;--cream:#F6F1E4;--card:#FFFDF7;--line:#DDD5C0;--ink:#17211C;--soft:#5C6A62;--gold:#C8962E;--ok:#1E7A4F;--bad:#B3402A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+header{background:var(--g);color:#fff;padding:22px 20px 0}
+.top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top h1{font-size:28px}.top h1 span{color:#E9C46A}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)} button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+nav{max-width:1100px;margin:18px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;border-radius:10px 10px 0 0;padding:11px 14px;white-space:nowrap;color:#CFE0D8;background:rgba(255,255,255,.06)}
+nav button[aria-selected=true]{background:var(--cream);color:var(--g)}
+main{max-width:1100px;margin:0 auto;padding:26px 20px 70px}
+section{display:none} section.on{display:block}
+section>h2{font-size:30px;color:var(--g);margin-bottom:6px}
+.hint{color:var(--soft);margin:0 0 20px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{font-size:19px;color:var(--g);margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th{background:var(--g);color:#fff;text-align:left;padding:9px 8px;font-weight:600;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:middle}
+td input,td select{padding:7px 8px;font-size:14.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat{background:var(--g);color:#fff;border-radius:12px;padding:14px}
+.stat small{display:block;color:#BFD4CA;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.stat b{font-family:Fraunces,serif;font-size:26px;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.bar{height:10px;background:#E6DECB;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.saved{font-size:13px;color:#BFD4CA}
+.note{font-size:13px;color:var(--soft);margin-top:26px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.top h1{font-size:23px}}
+@media print{header .acts,nav,.hint{display:none}header{background:#fff;color:#000;padding:0}.top h1 span{color:#000}section{display:block!important;page-break-after:always}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<h1>Planejador <span>2027</span></h1>
+<div class="acts"><span class="saved" id="saved" role="status"></span><button id="exp">Baixar meu plano</button><button id="impb">Abrir plano salvo</button><input type="file" id="imp" accept=".json" hidden><button onclick="window.print()">Imprimir / PDF</button><button id="rst">Limpar tudo</button></div>
+</div>
+<nav role="tablist" id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+var M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var KEY='planejador2027',D={},mem=false;
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){mem=true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));document.getElementById('saved').textContent='Salvo neste navegador'}catch(e){mem=true;document.getElementById('saved').textContent='Este navegador não salva: use "Baixar meu plano"'}}
+function v(k,d){return D[k]!==undefined?D[k]:(d===undefined?'':d)}
+function n(k,d){var x=parseFloat(String(v(k,d)).replace(',','.'));return isNaN(x)?0:x}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function R(x){return 'R$ '+(Math.round(x*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function N(x){return Math.round(x).toLocaleString('pt-BR')}
+function P(x){return (x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}
+function I(k,ph,t,d){return '<input data-k="'+k+'" aria-label="'+esc(ph||k)+'" type="'+(t||'text')+'"'+(t=='number'?' step="any" inputmode="decimal"':'')+' placeholder="'+esc(ph||'')+'" value="'+esc(v(k,d))+'">'}
+function T(k,ph){return '<textarea data-k="'+k+'" aria-label="'+esc(ph)+'" placeholder="'+esc(ph)+'">'+esc(v(k))+'</textarea>'}
+function S(k,opts){return '<select data-k="'+k+'" aria-label="Status">'+opts.map(function(o){return '<option'+(v(k,opts[0])==o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
+function F(l,h){return '<div><label>'+l+'</label>'+h+'</div>'}
+var TABS=[
+['visao','Visão','Visão de 2027','Comece pelo retrato do ano que passou e pela frase que define o ano que vem. Escreva curto: é para reler toda semana.',function(){return '<div class="g2"><div class="card"><h3>Retrato de 2026</h3>'+F('O que deu certo e eu vou manter',T('v_manter','Ex.: oferta de entrada vendendo todos os dias'))+F('O que não deu certo e eu vou cortar',T('v_cortar','Ex.: três lançamentos no mesmo mês'))+F('O que eu vou dobrar',T('v_dobrar','Ex.: lista de WhatsApp e conteúdo diário'))+'</div><div class="card"><h3>O ano de 2027</h3>'+F('2027 em uma frase',T('v_frase','Ex.: o ano em que eu vendo todos os dias com um produto de entrada e uma oferta principal'))+F('Por que isso importa para mim',T('v_porque','O motivo pessoal por trás da meta'))+F('Palavra do ano',I('v_palavra','Ex.: Constância'))+'</div></div><div class="card"><h3>As 3 prioridades do ano</h3><div class="tw"><table><tr><th>Nº</th><th>Prioridade</th><th>Indicador</th><th>Meta</th><th>Prazo</th></tr>'+[1,2,3].map(function(i){return '<tr><td>'+i+'</td><td>'+I('p'+i,'Prioridade '+i)+'</td><td>'+I('p'+i+'i','Como vou medir')+'</td><td>'+I('p'+i+'m','Número')+'</td><td>'+I('p'+i+'d','Prazo','date')+'</td></tr>'}).join('')+'</table></div></div><div class="card"><h3>O que eu NÃO vou fazer em 2027</h3><div class="g2">'+[1,2,3,4].map(function(i){return I('nf'+i,'Decisão '+i)}).join('')+'</div></div>'}],
+['metas','Metas','Meta de faturamento e trimestres','Defina a meta do ano e quanto cada trimestre representa. O planejador divide por trimestre e por mês e compara com o realizado.',function(){return '<div class="g3"><div class="card">'+F('Faturamento de 2026 (referência)',I('m_2026','0','number'))+'</div><div class="card">'+F('Meta de faturamento 2027',I('m_meta','Ex.: 120000','number'))+'</div><div class="card"><label>Resumo</label><div id="m_res"></div></div></div><div class="card"><h3>Trimestres</h3><div class="tw"><table><tr><th>Trimestre</th><th>% da meta</th><th>Foco em uma frase</th><th class="num">Meta</th><th class="num">Por mês</th><th>Realizado</th><th class="num">%</th></tr>'+[1,2,3,4].map(function(i){return '<tr><td>'+i+'º</td><td style="width:90px">'+I('q'+i+'p','%','number',[15,22,28,35][i-1])+'</td><td>'+I('q'+i+'f','Foco do trimestre')+'</td><td class="num" id="q'+i+'m"></td><td class="num" id="q'+i+'mm"></td><td style="width:130px">'+I('q'+i+'r','0','number')+'</td><td class="num" id="q'+i+'pc"></td></tr>'}).join('')+'</table></div><p id="q_chk" style="margin:10px 0 0"></p></div>'},function(){var meta=n('m_meta'),a=n('m_2026'),sp=0,sr=0;[1,2,3,4].forEach(function(i){var p=n('q'+i+'p',[15,22,28,35][i-1])/100,m=meta*p,r=n('q'+i+'r');sp+=p;sr+=r;set('q'+i+'m',R(m));set('q'+i+'mm',R(m/3));set('q'+i+'pc',m>0?P(r/m):'-')});set('m_res','Média mensal: <b>'+R(meta/12)+'</b><br>Crescimento sobre 2026: <b>'+(a>0?P(meta/a-1):'-')+'</b><br>Realizado no ano: <b>'+R(sr)+'</b> ('+(meta>0?P(sr/meta):'-')+')');set('q_chk',Math.abs(sp-1)<0.0001?'<span class="ok">Os trimestres somam 100%.</span>':'<span class="bad">Os trimestres somam '+P(sp)+'. Ajuste para dar 100%.</span>')}],
+['produtos','Produtos','Escada de produtos','Liste o que você vende em 2027, do mais barato ao mais caro, e quantas vendas por mês espera de cada um. A projeção é hipótese: troque pelos números reais quando tiver.',function(){return '<div class="card"><div class="tw"><table><tr><th>Produto</th><th>Formato</th><th>Preço</th><th>Vendas/mês</th><th class="num">Receita/mês</th><th class="num">Receita/ano</th></tr>'+[1,2,3,4,5,6].map(function(i){return '<tr><td>'+I('pr'+i,['Produto de entrada','Produto principal','Assinatura','Mentoria ou serviço','',''][i-1])+'</td><td style="width:170px">'+S('pr'+i+'f',['Entrada (baixo ticket)','Principal','Recorrência','Alto ticket','Outro'])+'</td><td style="width:120px">'+I('pr'+i+'p','0','number')+'</td><td style="width:120px">'+I('pr'+i+'v','0','number')+'</td><td class="num" id="pr'+i+'m"></td><td class="num" id="pr'+i+'a"></td></tr>'}).join('')+'<tr><td colspan="4"><b>Total projetado</b></td><td class="num" id="pr_m"></td><td class="num" id="pr_a"></td></tr></table></div><p id="pr_chk" style="margin:12px 0 0"></p></div>'},function(){var tm=0;[1,2,3,4,5,6].forEach(function(i){var m=n('pr'+i+'p')*n('pr'+i+'v');tm+=m;set('pr'+i+'m',R(m));set('pr'+i+'a',R(m*12))});set('pr_m','<b>'+R(tm)+'</b>');set('pr_a','<b>'+R(tm*12)+'</b>');var meta=n('m_meta');set('pr_chk',meta>0?(tm*12>=meta?'<span class="ok">A projeção cobre a meta de '+R(meta)+'.</span>':'<span class="bad">Faltam '+R(meta-tm*12)+' para a meta de '+R(meta)+'. Ajuste preço, volume ou adicione uma oferta.</span>'):'Preencha a meta do ano na aba Metas para comparar.')}],
+['simulador','Simulador','Simulador de vendas e tráfego','Descubra quantas vendas e visitas a sua meta mensal exige e se a conta do anúncio fecha. Os valores iniciais são hipóteses para você substituir.',function(){return '<div class="g2"><div class="card"><h3>Oferta</h3><div class="g2">'+F('Meta mensal (R$)',I('s_meta','10000','number',10000))+F('Preço do produto (R$)',I('s_preco','27','number',27))+F('Taxa da plataforma (%)',I('s_taxa','10','number',10))+F('Conversão da página (%)',I('s_conv','2','number',2))+F('Order bump: preço (R$)',I('s_bp','17','number',17))+F('Order bump: adesão (%)',I('s_ba','25','number',25))+F('Upsell: preço (R$)',I('s_up','97','number',97))+F('Upsell: adesão (%)',I('s_ua','5','number',5))+F('Custo por clique (R$), 0 se orgânico',I('s_cpc','0.60','number',0.6))+'</div></div><div><div class="g2"><div class="stat"><small>Ticket médio líquido</small><b id="s_tk"></b></div><div class="stat"><small>Vendas por mês</small><b id="s_vm"></b></div><div class="stat"><small>Vendas por dia</small><b id="s_vd"></b></div><div class="stat"><small>Visitas por dia</small><b id="s_vis"></b></div><div class="stat"><small>Anúncio por mês</small><b id="s_ad"></b></div><div class="stat"><small>Custo por compra</small><b id="s_cpa"></b></div></div><div class="card" style="margin-top:16px"><h3>Leitura</h3><p id="s_txt" style="margin:0"></p></div></div></div>'},function(){var tk=(n('s_preco',27)+n('s_bp',17)*n('s_ba',25)/100+n('s_up',97)*n('s_ua',5)/100)*(1-n('s_taxa',10)/100),vm=tk>0?Math.ceil(n('s_meta',10000)/tk):0,cv=n('s_conv',2)/100,vis=cv>0?Math.ceil(vm/cv):0,ad=vis*n('s_cpc',0.6),cpa=vm>0?ad/vm:0;set('s_tk',R(tk));set('s_vm',N(vm));set('s_vd',(vm/30).toLocaleString('pt-BR',{maximumFractionDigits:1}));set('s_vis',N(vis/30));set('s_ad',R(ad));set('s_cpa',R(cpa));set('s_txt',cpa===0?'Com tráfego orgânico, o foco é chegar a '+N(vis/30)+' visitas por dia na página.':(cpa<=tk?'<span class="ok">A conta fecha:</span> cada compra custa '+R(cpa)+' e deixa '+R(tk)+'. Resultado estimado depois do anúncio: '+R(vm*tk-ad)+' por mês.':'<span class="bad">A conta não fecha:</span> cada compra custa '+R(cpa)+' e deixa '+R(tk)+'. Melhore a conversão, reduza o custo por clique ou aumente o ticket com ofertas adicionais.'))}],
+['calendario','Calendário','Calendário de campanhas','Uma campanha por mês, com produto, período e meta. Marque o status conforme o ano anda.',function(){return '<div class="card"><div class="tw"><table><tr><th>Mês</th><th>Campanha</th><th>Produto</th><th>Início</th><th>Fim</th><th>Preço</th><th>Meta vendas</th><th class="num">Receita prevista</th><th>Status</th></tr>'+M.map(function(m,i){return '<tr><td>'+m+'</td><td>'+I('c'+i,'Nome da campanha')+'</td><td>'+I('c'+i+'p','Produto')+'</td><td>'+I('c'+i+'i','Início','date')+'</td><td>'+I('c'+i+'f','Fim','date')+'</td><td style="width:90px">'+I('c'+i+'r','0','number')+'</td><td style="width:90px">'+I('c'+i+'v','0','number')+'</td><td class="num" id="c'+i+'t"></td><td>'+S('c'+i+'s',['Planejada','Preparando','No ar','Encerrada','Cortada'])+'</td></tr>'}).join('')+'<tr><td colspan="7"><b>Total do ano</b></td><td class="num" id="c_t"></td><td></td></tr></table></div></div>'},function(){var t=0;M.forEach(function(m,i){var x=n('c'+i+'r')*n('c'+i+'v');t+=x;set('c'+i+'t',R(x))});set('c_t','<b>'+R(t)+'</b>')}],
+['d90','90 dias','Plano de 90 dias','Treze semanas, até três entregas por semana. Atualize o status toda segunda-feira.',function(){return '<div class="g3"><div class="card">'+F('Objetivo do trimestre',I('d_obj','Ex.: 300 vendas do produto de entrada'))+'</div><div class="card">'+F('Começa em',I('d_ini','Início','date','2027-01-04'))+'</div><div class="card"><label>Andamento</label><div id="d_pr"></div><div class="bar"><i id="d_bar"></i></div></div></div><div class="card"><div class="tw"><table><tr><th>Sem</th><th>Começa</th><th>Entrega 1</th><th>Status</th><th>Entrega 2</th><th>Status</th><th>Entrega 3</th><th>Status</th></tr>'+Array.apply(0,Array(13)).map(function(_,i){var st=['A fazer','Fazendo','Feito','Cortado'];return '<tr><td>'+(i+1)+'</td><td id="d'+i+'dt" style="white-space:nowrap"></td>'+[1,2,3].map(function(k){return '<td>'+I('d'+i+'e'+k,'Entrega '+k)+'</td><td style="width:110px">'+S('d'+i+'s'+k,st)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div></div>'},function(){var tot=0,done=0,ini=v('d_ini','2027-01-04');for(var i=0;i<13;i++){var d=new Date(ini+'T12:00:00');if(!isNaN(d)){d.setDate(d.getDate()+7*i);set('d'+i+'dt',d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))}for(var k=1;k<=3;k++){if(String(v('d'+i+'e'+k)).trim()){tot++;if(v('d'+i+'s'+k)=='Feito')done++}}}set('d_pr','<b>'+done+'</b> de <b>'+tot+'</b> entregas feitas');var b=document.getElementById('d_bar');if(b)b.style.width=(tot?done/tot*100:0)+'%'}],
+['semana','Semana','Rotina e revisão semanal','Monte a semana ideal e use o bloco de revisão toda segunda-feira. Quinze minutos bastam.',function(){var dias=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];return '<div class="card"><h3>Semana ideal</h3><div class="tw"><table><tr><th>Dia</th><th>Bloco principal (o que move a meta)</th><th>Conteúdo e relacionamento</th><th>Horas</th></tr>'+dias.map(function(d,i){return '<tr><td>'+d+'</td><td>'+I('w'+i+'a','Ex.: escrever a oferta')+'</td><td>'+I('w'+i+'b','Ex.: 1 post e 1 mensagem para a lista')+'</td><td style="width:90px">'+I('w'+i+'h','0','number')+'</td></tr>'}).join('')+'<tr><td colspan="3"><b>Horas na semana</b></td><td class="num" id="w_t"></td></tr></table></div></div><div class="g2"><div class="card"><h3>Revisão da semana</h3>'+F('O que eu concluí',T('r_feito','Liste as entregas'))+F('O que os números mostraram',T('r_num','Vendas, faturamento, visitas, contatos'))+F('Um aprendizado',I('r_apr','Uma frase'))+'</div><div class="card"><h3>Próxima semana</h3>'+[1,2,3].map(function(i){return F('Prioridade '+i,I('r_p'+i,'Resultado esperado e dia'))}).join('')+F('O que eu vou cortar',I('r_cut','Uma tarefa que sai da lista'))+'</div></div>'},function(){var t=0;for(var i=0;i<7;i++)t+=n('w'+i+'h');set('w_t','<b>'+N(t)+' h</b>')}]
+];
+function set(id,h){var e=document.getElementById(id);if(e)e.innerHTML=h}
+var nav=document.getElementById('nav'),main=document.getElementById('main');
+function build(){nav.innerHTML='';main.innerHTML='';TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[1];b.setAttribute('role','tab');b.setAttribute('aria-selected',i==cur);b.onclick=function(){cur=i;show()};nav.appendChild(b);var s=document.createElement('section');s.id=t[0];s.innerHTML='<h2>'+t[2]+'</h2><p class="hint">'+t[3]+'</p>'+t[4]();main.appendChild(s)});var p=document.createElement('p');p.className='note';p.textContent='Seu plano fica salvo somente neste navegador. Use "Baixar meu plano" para guardar uma cópia ou abrir em outro computador. As projeções são estimativas de planejamento e não representam promessa de resultado. Kit Planejamento + Start 2027 · Natanael Oliveira';main.appendChild(p);show();calc()}
+var cur=0;
+function show(){TABS.forEach(function(t,i){document.getElementById(t[0]).classList.toggle('on',i==cur);nav.children[i].setAttribute('aria-selected',i==cur)})}
+function calc(){TABS.forEach(function(t){if(t[5])t[5]()})}
+main.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;D[k]=e.target.value;save();calc()});
+main.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(!k)return;D[k]=e.target.value;save();calc()});
+document.getElementById('exp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='meu-plano-2027.json';a.click()};
+document.getElementById('impb').onclick=function(){document.getElementById('imp').click()};
+document.getElementById('imp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o&&typeof o=='object'){D=o;save();build()}}catch(x){document.getElementById('saved').textContent='Arquivo inválido'}};r.readAsText(f)};
+var rc=0;document.getElementById('rst').onclick=function(){if(rc==0){rc=1;this.textContent='Clique de novo para confirmar';var b=this;setTimeout(function(){rc=0;b.textContent='Limpar tudo'},4000);return}D={};save();rc=0;this.textContent='Limpar tudo';build()};
+build();
+</script>
+</body>
+</html>

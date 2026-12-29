@@ -1,0 +1,30 @@
+KIT PLANEJAMENTO + START 2027 - COMECE POR AQUI
+
+O QUE VEM NO KIT
+- 8 skills de planejamento e pesquisa para o Claude (arquivos .skill)
+- 6 planilhas editaveis (.xlsx): abra no Excel, no Google Planilhas ou no LibreOffice
+- Planejador 2027 online: o link esta na pagina de acesso
+- Pacote de Copy Start 2027 (30 modelos), Planner 2027 para imprimir e Plano Start 30 Dias (PDF)
+
+COMO INSTALAR AS SKILLS
+1. Abra o Claude (claude.ai ou o aplicativo) e entre em Configuracoes > Capacidades > Skills.
+   O caminho exato pode mudar conforme a versao do aplicativo e o seu plano.
+2. Envie um arquivo .skill por vez. Cada arquivo e uma skill.
+3. Em uma conversa nova, peca a tarefa normalmente, por exemplo:
+   "Monte o meu planejamento anual de 2027."
+Se a sua conta nao tiver a opcao de enviar skills, abra o arquivo .skill (ele e um zip),
+copie o texto do SKILL.md e cole no inicio da conversa ou nas instrucoes de um Projeto.
+
+ORDEM SUGERIDA
+1. planejamento-anual-2027        5. calendario-de-campanhas-2027
+2. pesquisa-de-mercado-2027       6. metas-trimestrais-90-dias
+3. raio-x-de-concorrentes         7. plano-start-30-dias
+4. simulador-de-faturamento       8. revisao-semanal-e-mensal
+
+COMO USAR AS PLANILHAS
+Celulas amarelas com texto azul sao para preencher. As demais tem formulas.
+As linhas ja preenchidas sao exemplos: apague e coloque os seus dados.
+No Google Planilhas: Arquivo > Importar > Upload.
+
+Metas e projecoes sao ferramentas de planejamento, nao promessa de resultado.
+Suporte: suporte@marketingcomdigital.com.br
