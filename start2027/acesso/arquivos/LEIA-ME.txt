@@ -1,9 +1,15 @@
 KIT PLANEJAMENTO + START 2027 - COMECE POR AQUI
 
+PAGINA DE ACESSO (todos os arquivos e o Planejador online):
+https://kit.makesalesdaily.com/start2027/acesso/
+
+PLANEJADOR 2027 ONLINE:
+https://kit.makesalesdaily.com/start2027/planejador/
+
 O QUE VEM NO KIT
 - 8 skills de planejamento e pesquisa para o Claude (arquivos .skill)
 - 6 planilhas editaveis (.xlsx): abra no Excel, no Google Planilhas ou no LibreOffice
-- Planejador 2027 online: o link esta na pagina de acesso
+- Planejador 2027 online: link acima
 - Pacote de Copy Start 2027 (30 modelos), Planner 2027 para imprimir e Plano Start 30 Dias (PDF)
 
 COMO INSTALAR AS SKILLS
